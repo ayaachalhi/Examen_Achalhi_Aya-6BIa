@@ -1,1 +1,33 @@
+import os
+import csv
+from datetime import datetime
+#hoofdfolder emailhantekeningen aanmaken als die nog niet bestaat
+hoofdmap = r"Emailhandtekeningen"
 
+if not os.path.exists(hoofdmap):
+    os.mkdir(hoofdmap)
+
+#folders van elk departement maken indien nog niet bestaan
+afdelingen = ["HR", "IT", "Payroll", "Finance"]
+
+for afdeling in afdelingen: #loop omdat er meerdere folders zijn
+    pad = os.path.join(hoofdmap, afdeling) #toevoegen aan hoofdfolder
+
+    if not os.path.exists(pad):
+        os.mkdir(pad)
+
+# CSV-bestand aanmaken
+#open() opent een bestand.
+#"personeel.csv" is de naam van het bestand.
+#"w" betekent write (schrijven).
+#Bestaat het bestand niet? Dan wordt het aangemaakt.
+#bestand is de variabele die naar het bestand verwijst.
+
+with open("personeel.csv", "a", newline="") as bestand:
+    writer = csv.writer(bestand)
+
+
+#logging
+dag = datetime.now()
+with open("Emailhandtekeningen.csv","w") as log:
+    log.write(f"{dag},Aanmaken van folder,subfolder en aanmaakrechten")
